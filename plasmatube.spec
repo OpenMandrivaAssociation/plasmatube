@@ -3,17 +3,18 @@
 %define gitbranch release/24.02
 %define gitbranchd %(echo %{gitbranch} |sed -e "s,/,-,g")
 
+Summary:	YouTube client for Plasma Mobile
 Name:		plasmatube
 Version:	26.12.0
-Release:	%{?git:0.%{git}.}1
-Summary:	YouTube client for Plasma Mobile
+Release:	%{?git:0.%{git}.}2
+License:	GPL-3.0-or-later
+Group:		Applications/Productivity
+Url:	https://apps.kde.org/it/plasmatube/
 %if 0%{?git}
 Source0:	https://invent.kde.org/multimedia/plasmatube/-/archive/%{gitbranch}/plasmatube-%{gitbranchd}.tar.bz2
 %else
 Source0:	https://download.kde.org/%{stable}/release-service/%{version}/src/plasmatube-%{version}.tar.xz
 %endif
-License:	GPLv3
-Group:		Applications/Productivity
 BuildRequires:	cmake
 BuildRequires:	ninja
 BuildRequires:	bison
@@ -22,9 +23,9 @@ BuildRequires:	cmake(ECM)
 BuildRequires:	cmake(Qt6Widgets)
 BuildRequires:	cmake(Qt6Core)
 BuildRequires:	cmake(Qt6Quick)
-BuildRequires:  cmake(Qt6Qml)
-BuildRequires:  cmake(Qt6QmlCore)
-BuildRequires:  cmake(Qt6QmlNetwork)
+BuildRequires:	cmake(Qt6Qml)
+BuildRequires:	cmake(Qt6QmlCore)
+BuildRequires:	cmake(Qt6QmlNetwork)
 BuildRequires:	cmake(Qt6Gui)
 BuildRequires:	cmake(Qt6QuickControls2)
 BuildRequires:	cmake(Qt6Keychain)
@@ -42,7 +43,7 @@ BuildRequires:	cmake(KF6KirigamiAddons)
 BuildRequires:	cmake(KF6Purpose)
 BuildRequires:	cmake(KF6WindowSystem)
 BuildRequires:	cmake(MpvQt)
-BuildRequires:  qt6-qtbase-theme-gtk3
+BuildRequires:	qt6-qtbase-theme-gtk3
 BuildRequires:	youtube-dl
 Requires:	youtube-dl
 BuildSystem:	cmake
